@@ -1,0 +1,10 @@
+[server]
+# 改完 .py 文件保存即自动重跑,浏览器无需手动刷新/重启服务器
+runOnSave = true
+# 监听整个项目目录的文件变化(含 tabs/ 子模块)
+fileWatcherType = "auto"
+headless = true
+port = 8501
+
+[browser]
+gatherUsageStats = false

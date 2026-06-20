@@ -1,0 +1,72 @@
+# .understandignore — patterns for files/dirs to exclude from analysis
+# Syntax: same as .gitignore (globs, # comments, ! negation, trailing / for dirs)
+# Lines below are suggestions — uncomment to activate.
+# Use ! prefix to force-include something excluded by defaults.
+#
+# Built-in defaults (always excluded unless negated):
+#   node_modules/, .git/, dist/, build/, obj/, *.lock, *.min.js, etc.
+#
+
+# --- From .gitignore (uncomment to exclude) ---
+
+# env/
+# .venv.broken_premigration/
+data/*.duckdb
+data/*.duckdb.wal
+# .tools/db/cache/
+# *.py[cod]
+# *$py.class
+# *.so
+# .Python
+# develop-eggs/
+# downloads/
+# eggs/
+# .eggs/
+# lib/
+# lib64/
+# parts/
+# sdist/
+# var/
+# wheels/
+# *.egg-info/
+# .installed.cfg
+# *.egg
+# *.swp
+# *.swo
+# *~
+# .DS_Store
+.config/credentials.md
+.config/.lixinger_token
+# .tools/portfolio/portfolio.yaml
+# .tools/portfolio/portfolio.local.yaml
+# .config/smtp.yaml
+.temp/
+# 最近一个月数据提取/
+# *.tmp
+.backup/
+02_companies/
+01_knowledge/
+.archive/
+.tasks/
+.claude/
+# .DS_Store
+# Thumbs.db
+
+# --- Test file patterns (uncomment to exclude) ---
+
+# JS / TS
+# *.test.*
+# *.spec.*
+# *.snap
+# C# / .NET
+# **/*Tests.cs
+# **/*Test.cs
+# **/*Fixture.cs
+# **/*.Tests.csproj
+# Java / Kotlin
+# **/src/test/**
+# **/*Test.java
+# **/*IT.java
+# **/*Spec.kt
+# Go
+# **/*_test.go

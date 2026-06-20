@@ -1,0 +1,113 @@
+{
+  "projectName": "preson - 个人理财资料档案库",
+  "description": "个股分析、行业研究、投资决策跟踪系统",
+  "workspaceRoot": "/Users/gongyong/Desktop/Keyi/preson",
+
+  "model": "claude-opus-4-7",
+  "fastMode": false,
+
+  "permissions": {
+    "bash": ["allow"],
+    "read": ["allow"],
+    "write": ["allow"],
+    "edit": ["allow"],
+    "agent": ["allow"],
+    "git": ["allow", "restrictedPatterns: [\"--force\", \"--force-with-lease\", \"push.*main\"]"],
+    "allow": [
+      "Bash(source .venv/bin/activate)",
+      "Bash(bash .tools/fetch_candidate_pool.sh)",
+      "Bash(.venv/bin/python .tools/explore/akshare_spot.py)",
+      "Bash(.venv/bin/python .tools/explore/akshare_spot.py *)",
+      "Bash(.venv/bin/python .tools/explore/akshare_index_cons.py *)",
+      "Bash(.venv/bin/python .tools/explore/duckdb_inspect.py)",
+      "Bash(.venv/bin/python .tools/explore/duckdb_inspect.py *)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -f*)",
+      "Bash(git checkout -- *)",
+      "Bash(git branch -D *)",
+      "Bash(dd of=*)",
+      "Bash(chmod -R *)",
+      "Bash(*credentials*)",
+      "Read(.config/credentials.md)"
+    ]
+  },
+
+  "restrictedPaths": [
+    ".config/credentials.md"
+  ],
+
+  "tools": {
+    "bash": {
+      "allowList": [
+        "git status",
+        "git log",
+        "git diff",
+        "ls -la",
+        "find . -type f",
+        "grep",
+        "python3",
+        "source .venv/bin/activate",
+        "echo",
+        "cat"
+      ],
+      "workingDirectory": "/Users/gongyong/Desktop/Keyi/preson"
+    }
+  },
+
+  "hooks": {
+    "afterWrite": [
+      {
+        "pattern": "PROGRESS.md",
+        "command": "echo '✅ 进度文件已更新' && git add PROGRESS.md"
+      }
+    ]
+  },
+
+  "quickCommands": {
+    "update-pipeline": "source .venv/bin/activate && python3 .tools/data_consolidator/update_pipeline.py",
+    "cross-analysis": "source .venv/bin/activate && python3 .tools/data_consolidator/cross_analysis.py",
+    "update-companies": "source .venv/bin/activate && python3 .tools/lixinger-archiver/batch_update_recent_wide.py --companies-csv .config/companies.csv --base-dir 02_companies --days 365"
+  },
+
+  "shortcuts": {
+    "pullProgress": "/fast",
+    "viewPlan": "cat PROJECT_PLAN.md | head -50"
+  },
+
+  "memory": {
+    "enabled": true,
+    "location": ".claude/memory",
+    "autoSync": true
+  },
+
+  "gitIgnore": [
+    ".venv/",
+    ".temp/",
+    ".archive/",
+    ".backup/",
+    "__pycache__/",
+    "*.pyc",
+    ".DS_Store",
+    ".env",
+    ".sixth/"
+  ],
+
+  "notifications": {
+    "onProgress": "daily",
+    "onError": "immediate",
+    "onMilestone": true
+  },
+
+  "features": {
+    "autoCommit": false,
+    "promptCaching": true,
+    "contextCompression": true
+  }
+}

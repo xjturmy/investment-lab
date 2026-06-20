@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open http://localhost:8501)",
+      "Bash(lsof -ti:8501)",
+      "Bash(echo \"8501 listening, PID: $\\(lsof -ti:8501\\)\")",
+      "Bash(echo \"8501 listening PID: $\\(lsof -ti:8501\\)\")",
+      "Bash(python -c \"from tabs.industry import analysis, preselect, confirm; from tabs import industry_overview; print\\('import ok'\\)\")",
+      "Bash(python -m pytest tests -k \"industry or market\" -x -q --tb=short)",
+      "Bash(python -m pytest tests -k \"industry or market\" --ignore=tests/masters -q --tb=short)",
+      "Bash(git -C /Users/gongyong/Desktop/Keyi/preson stash)",
+      "Bash(python -m pytest tests/industry/test_screener.py::test_screen_all_focus_returns_dict -q --tb=line --ignore=tests/masters)",
+      "Bash(git -C /Users/gongyong/Desktop/Keyi/preson stash pop)",
+      "Bash(python -m pytest tests/industry/test_screener.py::test_screen_all_focus_returns_dict -q --tb=long --ignore=tests/masters)",
+      "Bash(git -C /Users/gongyong/Desktop/Keyi/preson diff --name-only HEAD -- .tools/dashboard/tabs/industry .tools/dashboard/tabs/industry_overview.py)",
+      "Bash(kill 2549)",
+      "Bash(python -c \"from tabs.industry import preselect, confirm; from tabs import industry_overview; print\\('import ok'\\)\")",
+      "Bash(python -m pytest tests -k \"industry or market\" --ignore=tests/masters -q --tb=line)",
+      "Bash(python -c ' *)",
+      "Bash(python -m pytest tests -k \"industry or master\" --ignore=tests/masters -q --tb=line)",
+      "Bash(python -m pytest tests/industry/test_screener.py::test_focus_yaml_industries_align_with_master tests/industry_v29/test_confirm_add.py::test_add_focus_preserves_weight_and_note --tb=short)",
+      "Bash(chmod +x /Users/gongyong/Desktop/Keyi/preson/restart_dashboard.sh)",
+      "Bash(.venv/bin/python -c \"import streamlit as st; print\\(st.__version__\\)\")",
+      "Bash(python -m pytest tests -k \"industry or rank or drilldown\" --ignore=tests/masters -q --tb=line)",
+      "Bash(python -m pytest tests/industry/test_focus_tab.py::test_engines_smoke_for_focus_industry tests/industry/test_screener.py::test_screen_all_focus_baijiu_nonempty --tb=short)"
+    ]
+  }
+}
